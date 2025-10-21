@@ -8,6 +8,8 @@ localparam DOUBLE_PI =      PI<<1;
 localparam PI_2 =           PI>>1;
 localparam PI_4 =           PI>>2;
 localparam PI_3_4 =         PI_2 + PI_4;
+localparam MAX_V =          1 << (31 - `ATAN_LUT_SCALE_SHIFT);
+localparam ATAN_LUT_SCALE = 1 << (`ATAN_LUT_SCALE_SHIFT);
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -35,10 +37,12 @@ localparam S_CHECK_HT_SIG_CRC =     7;
 localparam S_CHECK_HT_SIG =         8;
 localparam S_HT_STS =               9;
 localparam S_HT_LTS =               10;
-localparam S_DECODE_DATA =          11;
-localparam S_SIGNAL_ERROR =         12;
-localparam S_HT_SIG_ERROR =         13;
-localparam S_DECODE_DONE =          14;
+localparam S_MPDU_DELIM =           11;
+localparam S_DECODE_DATA =          12;
+localparam S_MPDU_PAD =             13;
+localparam S_SIGNAL_ERROR =         14;
+localparam S_HT_SIG_ERROR =         15;
+localparam S_DECODE_DONE =          16;
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -54,18 +58,20 @@ localparam E_WRONG_RSVD =           3;
 localparam E_WRONG_TAIL =           4;
 
 // erros in HT-SIGNAL
-localparam E_UNSUPPORTED_MCS =      1;
-localparam E_UNSUPPORTED_CBW =      2;
-localparam E_HT_WRONG_RSVD =        3;
-localparam E_UNSUPPORTED_STBC =     4;
-localparam E_UNSUPPORTED_FEC =      5;
-localparam E_UNSUPPORTED_SGI =      6;
-localparam E_UNSUPPORTED_SPATIAL =  7;
-localparam E_HT_WRONG_TAIL =        8;
-localparam E_WRONG_CRC =            9;
+localparam E_UNSUPPORTED_MCS =      8;
+localparam E_UNSUPPORTED_CBW =      9;
+localparam E_HT_WRONG_RSVD =        10;
+localparam E_UNSUPPORTED_STBC =     11;
+localparam E_UNSUPPORTED_FEC =      12;
+localparam E_UNSUPPORTED_SGI =      13;
+localparam E_UNSUPPORTED_SPATIAL =  14;
+localparam E_HT_WRONG_TAIL =        15;
+localparam E_HT_AMPDU_WARN =        16;
+localparam E_HT_AMPDU_ERROR =       17;
+localparam E_WRONG_CRC =            18;
 
 // fcs error
-localparam E_WRONG_FCS =            1;
+localparam E_WRONG_FCS =            31;
 
 
 localparam EXPECTED_FCS = 32'hc704dd7b;
