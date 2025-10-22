@@ -1,3 +1,4 @@
+`include "common_defs.v"
 module power_trigger
 (
     input clock,
@@ -14,7 +15,6 @@ module power_trigger
     output reg trigger
 );
 `include "common_params.v"
-
 localparam S_SKIP =             0;
 localparam S_IDLE =             1;
 localparam S_PACKET =           2;
